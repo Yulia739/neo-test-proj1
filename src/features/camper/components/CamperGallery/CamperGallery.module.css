@@ -1,0 +1,89 @@
+.gallery {
+  background: var(--tt-white);
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-radius-lg);
+  padding: var(--tt-gap-400);
+  display: flex;
+  flex-direction: column;
+  gap: var(--tt-gap-400);
+}
+
+.mainImage {
+  width: 100%;
+  height: 360px;
+  border-radius: var(--tt-radius-md);
+  overflow: hidden;
+  background-color: var(--tt-bg);
+  position: relative;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+.image:hover {
+  transform: scale(1.02);
+}
+
+.placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--tt-gap-400);
+  color: var(--tt-muted);
+}
+
+.placeholderIcon {
+  font-size: 4rem;
+}
+
+.placeholderText {
+  font-size: var(--tt-fs-lg);
+  margin: 0;
+}
+
+.thumbnails {
+  display: flex;
+  gap: var(--tt-gap-200);
+  overflow-x: auto;
+  padding: var(--tt-gap-200) 0;
+}
+
+.thumbnail {
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+  border-radius: var(--tt-radius-md);
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.thumbnail:focus-visible {
+  outline: 2px solid var(--tt-accent);
+  outline-offset: 2px;
+}
+
+.thumbnail:hover {
+  border-color: var(--tt-accent);
+  transform: scale(1.05);
+}
+
+.thumbnail.selected {
+  border-color: var(--tt-accent);
+  box-shadow: 0 0 0 2px rgba(228, 72, 72, 0.2);
+}
+
+.thumbnailImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
