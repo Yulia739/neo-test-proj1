@@ -1,8 +1,8 @@
 import type { AppDispatch, RootState } from '@/app/store';
 import {
-    useDispatch,
-    useSelector,
-    type TypedUseSelectorHook,
+  useDispatch,
+  useSelector,
+  type TypedUseSelectorHook,
 } from 'react-redux';
 
 // Use throughout your app instead of plain `useDispatch` and `useSelector`

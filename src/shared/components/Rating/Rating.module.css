@@ -22,11 +22,7 @@
 }
 
 .star.halfFilled {
-  background: linear-gradient(
-    90deg,
-    var(--tt-star) 50%,
-    var(--tt-line) 50%
-  );
+  background: linear-gradient(90deg, var(--tt-star) 50%, var(--tt-line) 50%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

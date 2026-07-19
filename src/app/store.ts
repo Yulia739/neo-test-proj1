@@ -1,7 +1,13 @@
 import camperReducer from '@/features/camper/camper.slice';
 import campersReducer from '@/features/campers/campers.slice';
-import favoritesReducer, { hydrate } from '@/features/favorites/favorites.slice';
-import { createDebouncedWrite, isEqual, read } from '@/shared/lib/favoritesStorage';
+import favoritesReducer, {
+  hydrate,
+} from '@/features/favorites/favorites.slice';
+import {
+  createDebouncedWrite,
+  isEqual,
+  read,
+} from '@/shared/lib/favoritesStorage';
 import { configureStore } from '@reduxjs/toolkit';
 
 export const store = configureStore({
@@ -39,9 +45,11 @@ const setupFavoritesPersistence = () => {
   // Subscribe to favorites changes and persist them
   store.subscribe(() => {
     const currentState = store.getState().favorites;
-    
+
     // Only write if the ids have actually changed
-    if (!isEqual({ ids: lastState, hydrated: true, version: 1 }, currentState)) {
+    if (
+      !isEqual({ ids: lastState, hydrated: true, version: 1 }, currentState)
+    ) {
       lastState = [...currentState.ids];
       debouncedWrite(currentState);
     }
@@ -52,7 +60,7 @@ const setupFavoritesPersistence = () => {
     if (e.key === 'tt:favorites:v1' && e.newValue) {
       const newState = JSON.parse(e.newValue);
       const currentState = store.getState().favorites;
-      
+
       // Only update if the new state is different
       if (!isEqual(currentState, newState)) {
         store.dispatch(hydrate(newState));

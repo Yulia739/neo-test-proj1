@@ -1,4 +1,7 @@
-import { CamperApiSchema, CampersListApiSchema } from '@/shared/types/camper.api';
+import {
+  CamperApiSchema,
+  CampersListApiSchema,
+} from '@/shared/types/camper.api';
 import type { AxiosError, AxiosResponse } from 'axios';
 import axios from 'axios';
 
@@ -30,27 +33,33 @@ apiClient.interceptors.response.use(
   (response: AxiosResponse) => {
     // Validate response data based on endpoint
     const url = response.config.url || '';
-    
+
     try {
       if (url.includes('/campers') && !url.includes('/campers/')) {
         // List endpoint
         const result = CampersListApiSchema.safeParse(response.data);
         if (!result.success) {
-          console.warn('API response validation failed for campers list:', result.error);
+          console.warn(
+            'API response validation failed for campers list:',
+            result.error
+          );
           // Don't throw, just log warning in development
         }
       } else if (url.match(/\/campers\/\d+$/)) {
         // Single camper endpoint
         const result = CamperApiSchema.safeParse(response.data);
         if (!result.success) {
-          console.warn('API response validation failed for single camper:', result.error);
+          console.warn(
+            'API response validation failed for single camper:',
+            result.error
+          );
           // Don't throw, just log warning in development
         }
       }
     } catch (error) {
       console.warn('Schema validation error:', error);
     }
-    
+
     return response;
   },
   (error: AxiosError) => {

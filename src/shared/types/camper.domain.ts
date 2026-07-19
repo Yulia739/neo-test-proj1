@@ -9,7 +9,7 @@ export interface Camper {
   adults: number; // Derived from form type
   engine: string;
   transmission: string;
-  
+
   // Vehicle details
   details: {
     form: string;
@@ -19,13 +19,13 @@ export interface Camper {
     tank: string;
     consumption: string;
   };
-  
+
   // Gallery images
   gallery: string[];
-  
+
   // Reviews
   reviews: Review[];
-  
+
   // Feature flags (normalized to numbers for consistency)
   features: {
     airConditioner: number;
@@ -79,7 +79,7 @@ export interface ApiResponse<T> {
 
 export type CamperType = 'fullyIntegrated' | 'panelTruck' | 'alcove';
 
-export type FeatureKey = 
+export type FeatureKey =
   | 'airConditioner'
   | 'bathroom'
   | 'kitchen'

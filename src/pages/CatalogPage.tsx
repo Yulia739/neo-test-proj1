@@ -21,9 +21,10 @@ import styles from './CatalogPage.module.css';
 // Parse filters from URL search params
 const parseFiltersFromSearch = (searchParams: URLSearchParams): Filters => {
   const location = searchParams.get('location') || undefined;
-  const type = searchParams.get('type') as Filters['type'] || undefined;
-  const features = searchParams.get('features')?.split(',').filter(Boolean) || [];
-  
+  const type = (searchParams.get('type') as Filters['type']) || undefined;
+  const features =
+    searchParams.get('features')?.split(',').filter(Boolean) || [];
+
   return {
     location,
     type,
@@ -34,7 +35,7 @@ const parseFiltersFromSearch = (searchParams: URLSearchParams): Filters => {
 export const CatalogPage: React.FC = () => {
   const dispatch = useAppDispatch();
   const [searchParams] = useSearchParams();
-  
+
   const campers = useAppSelector(selectCampers);
   const isLoading = useAppSelector(selectIsLoading);
   const hasError = useAppSelector(selectHasError);
@@ -42,14 +43,16 @@ export const CatalogPage: React.FC = () => {
   const hasMore = useAppSelector(selectHasMore);
 
   // Parse filters from URL
-  const filters = useMemo(() => parseFiltersFromSearch(searchParams), [searchParams]);
-  
-  // Create stable key for filters to trigger fetch
-  const filtersKey = useMemo(() => 
-    JSON.stringify(filters, Object.keys(filters).sort()), 
-    [filters]
+  const filters = useMemo(
+    () => parseFiltersFromSearch(searchParams),
+    [searchParams]
   );
 
+  // Create stable key for filters to trigger fetch
+  const filtersKey = useMemo(
+    () => JSON.stringify(filters, Object.keys(filters).sort()),
+    [filters]
+  );
 
   // Fetch campers when URL filters change
   useEffect(() => {

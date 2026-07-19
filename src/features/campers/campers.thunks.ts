@@ -49,13 +49,16 @@ export const fetchCampers = createAsyncThunk<
         });
       }
 
-      const response = await apiClient.get<CampersListApi>(`/campers?${params.toString()}`, {
-        signal,
-      });
-      
+      const response = await apiClient.get<CampersListApi>(
+        `/campers?${params.toString()}`,
+        {
+          signal,
+        }
+      );
+
       // Parse API data to domain models
       const campers = parseCampers(response.data.items || []);
-      
+
       // Determine if there are more pages
       const hasMore = (response.data.items?.length || 0) === limit;
 
@@ -78,53 +81,59 @@ export const fetchMoreCampers = createAsyncThunk<
   FetchCampersResponse,
   { filters: Filters },
   { state: RootState }
->('campers/fetchMoreCampers', async ({ filters }, { getState, rejectWithValue, signal }) => {
-  try {
-    const state = getState();
-    const { pagination } = state.campers;
+>(
+  'campers/fetchMoreCampers',
+  async ({ filters }, { getState, rejectWithValue, signal }) => {
+    try {
+      const state = getState();
+      const { pagination } = state.campers;
 
-    const nextPage = pagination.page + 1;
-    const params = new URLSearchParams();
-    params.append('page', nextPage.toString());
-    params.append('limit', pagination.limit.toString());
+      const nextPage = pagination.page + 1;
+      const params = new URLSearchParams();
+      params.append('page', nextPage.toString());
+      params.append('limit', pagination.limit.toString());
 
-    if (filters.location) {
-      params.append('location', filters.location);
-    }
+      if (filters.location) {
+        params.append('location', filters.location);
+      }
 
-    if (filters.type) {
-      params.append('form', filters.type);
-    }
+      if (filters.type) {
+        params.append('form', filters.type);
+      }
 
-    if (filters.features && filters.features.length > 0) {
-      filters.features.forEach((feature) => {
-        const apiField = mapFeatureToApiField(feature);
-        if (apiField) {
-          params.append(apiField, 'true');
+      if (filters.features && filters.features.length > 0) {
+        filters.features.forEach((feature) => {
+          const apiField = mapFeatureToApiField(feature);
+          if (apiField) {
+            params.append(apiField, 'true');
+          }
+        });
+      }
+
+      const response = await apiClient.get<CampersListApi>(
+        `/campers?${params.toString()}`,
+        {
+          signal,
         }
-      });
-    }
+      );
 
-    const response = await apiClient.get<CampersListApi>(`/campers?${params.toString()}`, {
-      signal,
-    });
-    
-    const campers = parseCampers(response.data.items || []);
-    const hasMore = (response.data.items?.length || 0) === pagination.limit;
+      const campers = parseCampers(response.data.items || []);
+      const hasMore = (response.data.items?.length || 0) === pagination.limit;
 
-    return {
-      data: campers,
-      hasMore,
-    };
-  } catch (error: unknown) {
-    if (signal?.aborted) {
-      return rejectWithValue('Request cancelled');
+      return {
+        data: campers,
+        hasMore,
+      };
+    } catch (error: unknown) {
+      if (signal?.aborted) {
+        return rejectWithValue('Request cancelled');
+      }
+      const errorMessage =
+        error instanceof Error ? error.message : 'Failed to fetch more campers';
+      return rejectWithValue(errorMessage);
     }
-    const errorMessage =
-      error instanceof Error ? error.message : 'Failed to fetch more campers';
-    return rejectWithValue(errorMessage);
   }
-});
+);
 
 /**
  * Map domain feature names to API field names
@@ -145,6 +154,6 @@ const mapFeatureToApiField = (feature: string): string | null => {
     toilet: 'bathroom', // Assume toilet if bathroom
     hob: 'kitchen', // Assume hob if kitchen
   };
-  
+
   return mapping[feature] || null;
 };

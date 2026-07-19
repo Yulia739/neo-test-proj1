@@ -18,7 +18,6 @@ export const selectPagination = createSelector(
   (campers) => campers.pagination
 );
 
-
 export const selectIsLoading = createSelector(
   [selectPagination],
   (pagination) => pagination.status === 'loading'
@@ -59,11 +58,11 @@ export const selectFilteredCampers = createSelector(
       // Type filter - map domain type to camper form
       if (filters.type) {
         const formMapping: Record<string, string> = {
-          'fullyIntegrated': 'fullyIntegrated',
-          'panelTruck': 'panelTruck',
-          'alcove': 'alcove',
+          fullyIntegrated: 'fullyIntegrated',
+          panelTruck: 'panelTruck',
+          alcove: 'alcove',
         };
-        
+
         const expectedForm = formMapping[filters.type];
         if (expectedForm && camper.details.form !== expectedForm) {
           return false;

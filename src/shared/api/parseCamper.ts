@@ -63,7 +63,7 @@ const parseReviews = (reviews: unknown): Review[] => {
           const nameMatch = review.match(/reviewer_name=([^;]+)/);
           const ratingMatch = review.match(/reviewer_rating=([^;]+)/);
           const commentMatch = review.match(/comment=([^}]+)/);
-          
+
           return {
             reviewer_name: nameMatch ? nameMatch[1] : 'Anonymous',
             reviewer_rating: ratingMatch ? Number(ratingMatch[1]) || 0 : 0,
@@ -74,7 +74,8 @@ const parseReviews = (reviews: unknown): Review[] => {
           const obj = review as Record<string, unknown>;
           return {
             reviewer_name: normalizeString(obj.reviewer_name),
-            reviewer_rating: typeof obj.reviewer_rating === 'number' ? obj.reviewer_rating : 0,
+            reviewer_rating:
+              typeof obj.reviewer_rating === 'number' ? obj.reviewer_rating : 0,
             comment: normalizeString(obj.comment),
           };
         }
@@ -90,10 +91,10 @@ const parseReviews = (reviews: unknown): Review[] => {
  */
 const calculateAverageRating = (reviews: Review[]): number => {
   if (reviews.length === 0) return 0;
-  
+
   const sum = reviews.reduce((acc, review) => acc + review.reviewer_rating, 0);
   const average = sum / reviews.length;
-  
+
   // Round to nearest 0.5 and clamp between 0-5
   return Math.min(5, Math.max(0, Math.round(average * 2) / 2));
 };
@@ -114,7 +115,7 @@ const getAdultsFromForm = (form: string): number => {
 export const parseCamper = (apiData: CamperApi): Camper => {
   const reviews = parseReviews(apiData.reviews);
   const averageRating = apiData.rating ?? calculateAverageRating(reviews);
-  
+
   return {
     id: apiData.id,
     name: normalizeString(apiData.name),
@@ -125,7 +126,7 @@ export const parseCamper = (apiData: CamperApi): Camper => {
     adults: getAdultsFromForm(apiData.form || ''),
     engine: normalizeString(apiData.engine),
     transmission: normalizeString(apiData.transmission),
-    
+
     details: {
       form: normalizeString(apiData.form),
       length: normalizeString(apiData.length),
@@ -134,10 +135,10 @@ export const parseCamper = (apiData: CamperApi): Camper => {
       tank: normalizeString(apiData.tank),
       consumption: normalizeString(apiData.consumption),
     },
-    
+
     gallery: parseGallery(apiData.gallery),
     reviews,
-    
+
     features: {
       airConditioner: normalizeBoolean(apiData.AC),
       bathroom: normalizeBoolean(apiData.bathroom),

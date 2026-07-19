@@ -9,10 +9,7 @@ import {
 } from '@/features/camper/components';
 import { Loader, Rating } from '@/shared/components';
 import { useAppDispatch, useAppSelector } from '@/shared/hooks/redux';
-import {
-  calcAverageRating,
-  formatPrice,
-} from '@/shared/lib';
+import { calcAverageRating, formatPrice } from '@/shared/lib';
 import type { BookingPayload } from '@/shared/types';
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -101,9 +98,7 @@ export const CamperPage: React.FC = () => {
                 <div className={styles.location}>📍 {camper.location}</div>
               </div>
               <div className={styles.priceSection}>
-                <div className={styles.price}>
-                  {formatPrice(camper.price)}
-                </div>
+                <div className={styles.price}>{formatPrice(camper.price)}</div>
               </div>
             </div>
 

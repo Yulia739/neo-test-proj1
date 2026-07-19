@@ -1,4 +1,8 @@
-import { createSelector, createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import {
+  createSelector,
+  createSlice,
+  type PayloadAction,
+} from '@reduxjs/toolkit';
 
 export interface FavoritesState {
   ids: string[];
@@ -19,7 +23,7 @@ const favoritesSlice = createSlice({
     toggle: (state, action: PayloadAction<string>) => {
       const id = action.payload;
       const index = state.ids.indexOf(id);
-      
+
       if (index === -1) {
         state.ids.push(id);
       } else {
@@ -53,18 +57,16 @@ const favoritesSlice = createSlice({
 export const { toggle, add, remove, hydrate, clear } = favoritesSlice.actions;
 
 // Selectors
-export const selectFavoritesIds = (state: { favorites: FavoritesState }) => state.favorites.ids;
+export const selectFavoritesIds = (state: { favorites: FavoritesState }) =>
+  state.favorites.ids;
 
-export const selectIsFavorite = (id: string) => 
-  createSelector(
-    [selectFavoritesIds],
-    (ids) => ids.includes(id)
-  );
+export const selectIsFavorite = (id: string) =>
+  createSelector([selectFavoritesIds], (ids) => ids.includes(id));
 
-export const selectFavoritesCount = (state: { favorites: FavoritesState }) => 
+export const selectFavoritesCount = (state: { favorites: FavoritesState }) =>
   state.favorites.ids.length;
 
-export const selectFavoritesHydrated = (state: { favorites: FavoritesState }) => 
+export const selectFavoritesHydrated = (state: { favorites: FavoritesState }) =>
   state.favorites.hydrated;
 
 export default favoritesSlice.reducer;

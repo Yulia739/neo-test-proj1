@@ -8,7 +8,7 @@ const STORAGE_KEY = 'tt:favorites:v1';
 export const safeParse = (json: string): FavoritesState | null => {
   try {
     const parsed = JSON.parse(json);
-    
+
     // Validate the structure
     if (
       typeof parsed === 'object' &&
@@ -23,7 +23,7 @@ export const safeParse = (json: string): FavoritesState | null => {
         version: 1,
       };
     }
-    
+
     return null;
   } catch {
     return null;
@@ -39,7 +39,7 @@ export const read = (): FavoritesState | null => {
     if (!stored) {
       return null;
     }
-    
+
     return safeParse(stored);
   } catch {
     // localStorage might be unavailable (private mode, etc.)
@@ -64,12 +64,12 @@ export const write = (state: FavoritesState): void => {
  */
 export const createDebouncedWrite = (delay: number = 150) => {
   let timeoutId: NodeJS.Timeout | null = null;
-  
+
   return (state: FavoritesState) => {
     if (timeoutId) {
       clearTimeout(timeoutId);
     }
-    
+
     timeoutId = setTimeout(() => {
       write(state);
       timeoutId = null;
@@ -84,9 +84,9 @@ export const isEqual = (a: FavoritesState, b: FavoritesState): boolean => {
   if (a.ids.length !== b.ids.length) {
     return false;
   }
-  
+
   const sortedA = [...a.ids].sort();
   const sortedB = [...b.ids].sort();
-  
+
   return sortedA.every((id, index) => id === sortedB[index]);
 };

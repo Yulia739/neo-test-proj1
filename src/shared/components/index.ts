@@ -24,4 +24,3 @@ export type { LoadMoreProps } from './LoadMore';
 
 export { Toast } from './Toast';
 export type { ToastProps } from './Toast';
-

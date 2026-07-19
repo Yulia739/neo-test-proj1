@@ -21,7 +21,7 @@ export const CamperApiSchema = z.object({
   rating: z.coerce.number().min(0).max(5).optional(),
   location: z.string().optional(),
   description: z.string().optional(),
-  
+
   // Vehicle details
   form: z.string().optional(),
   length: z.string().optional(),
@@ -31,7 +31,7 @@ export const CamperApiSchema = z.object({
   consumption: z.string().optional(),
   transmission: z.string().optional(),
   engine: z.string().optional(),
-  
+
   // Feature flags (booleans)
   AC: z.boolean().optional(),
   bathroom: z.boolean().optional(),
@@ -42,7 +42,7 @@ export const CamperApiSchema = z.object({
   microwave: z.boolean().optional(),
   gas: z.boolean().optional(),
   water: z.boolean().optional(),
-  
+
   // Gallery and reviews
   gallery: z.array(GalleryItemSchema).optional(),
   reviews: z.array(ReviewApiSchema).optional(),

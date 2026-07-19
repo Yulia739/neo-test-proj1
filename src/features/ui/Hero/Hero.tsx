@@ -18,7 +18,14 @@ export const Hero: React.FC = () => {
         <div className={styles.heroContent}>
           <h1>Campers of your dreams</h1>
           <p>You can find everything you want in our catalog</p>
-          <a className="btn btn-primary" href="/catalog" onClick={(e) => { e.preventDefault(); handleViewNow(); }}>
+          <a
+            className="btn btn-primary"
+            href="/catalog"
+            onClick={(e) => {
+              e.preventDefault();
+              handleViewNow();
+            }}
+          >
             View Now
           </a>
         </div>
