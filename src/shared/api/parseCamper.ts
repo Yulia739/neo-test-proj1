@@ -1,4 +1,4 @@
-import type { CamperApi } from '@/shared/types/camper.api';
+import { CamperApiSchema, type CamperApi } from '@/shared/types/camper.api';
 import type { Camper, Review } from '@/shared/types/camper.domain';
 
 /**
@@ -110,9 +110,23 @@ const getAdultsFromForm = (form: string): number => {
 };
 
 /**
+ * Validate the raw payload against CamperApiSchema. Live MockAPI data has been
+ * observed with gallery/review entries serialized as PowerShell-style strings
+ * (e.g. "@{thumb=...; original=...}") instead of objects, which the schema
+ * doesn't model — for those (or any other non-conforming) payloads we fall
+ * back to the raw value so the normalizers below can keep handling them the
+ * same way they always have.
+ */
+const toCamperApi = (rawData: unknown): CamperApi => {
+  const result = CamperApiSchema.safeParse(rawData);
+  return result.success ? result.data : (rawData as CamperApi);
+};
+
+/**
  * Transform API camper data to domain model
  */
-export const parseCamper = (apiData: CamperApi): Camper => {
+export const parseCamper = (rawData: unknown): Camper => {
+  const apiData = toCamperApi(rawData);
   const reviews = parseReviews(apiData.reviews);
   const averageRating = apiData.rating ?? calculateAverageRating(reviews);
 
@@ -161,6 +175,6 @@ export const parseCamper = (apiData: CamperApi): Camper => {
 /**
  * Parse multiple campers
  */
-export const parseCampers = (apiData: CamperApi[]): Camper[] => {
+export const parseCampers = (apiData: unknown[]): Camper[] => {
   return apiData.map(parseCamper);
 };
