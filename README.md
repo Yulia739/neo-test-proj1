@@ -1,10 +1,10 @@
 # TravelTrucks — Camper Rental Platform
 
-A modern, production-ready React application for renting campers and motorhomes. Built with Vite, React, TypeScript, Redux Toolkit, and React Router, this frontend application provides an intuitive interface for browsing, filtering, and booking camper rentals with a robust favorites system.
+A modern, production-ready React application for renting campers and motorhomes. Built with Vite, React, TypeScript, Redux Toolkit, and React Router, this frontend application provides an intuitive interface for browsing, filtering, and booking camper rentals with a persistent favorites system.
 
 ## 🚀 Project Overview
 
-TravelTrucks is a comprehensive camper rental platform frontend that connects users with their perfect camping experience. The application features a responsive design with advanced filtering capabilities, detailed camper information, and a persistent favorites system that syncs across browser tabs. Built with modern web technologies including Vite + React + TypeScript, Redux Toolkit for state management, React Router v6 for navigation, Axios for API communication, and CSS Modules for styling. The backend API is powered by MockAPI at https://66b1f8e71ca8ad33d4f5f63e.mockapi.io/campers.
+TravelTrucks is a camper rental platform frontend that connects users with their perfect camping experience. The application features a responsive design with URL-driven filtering, detailed camper information, and a favorites system that persists to localStorage and syncs across browser tabs. Built with Vite + React + TypeScript, Redux Toolkit for state management, React Router v7 for navigation, Axios (with zod-validated responses) for API communication, and CSS Modules for styling. The backend API is powered by MockAPI at https://66b1f8e71ca8ad33d4f5f63e.mockapi.io/campers.
 
 ## 🛠 Tech Stack
 
@@ -12,6 +12,7 @@ TravelTrucks is a comprehensive camper rental platform frontend that connects us
 - **State Management**: Redux Toolkit, React Redux
 - **Routing**: React Router v7
 - **HTTP Client**: Axios
+- **Validation**: Zod
 - **Styling**: CSS Modules with CSS Variables
 - **Code Quality**: ESLint, Prettier, Commitlint, Husky
 - **Testing**: Vitest
@@ -25,40 +26,39 @@ src/
 │   ├── store.ts           # Redux store setup
 │   └── routes.tsx         # Route definitions
 ├── shared/                # Shared utilities and components
-│   ├── api/               # API configuration and parsing
+│   ├── api/               # Axios client and API -> domain parsing
 │   ├── components/        # Reusable UI components
-│   │   ├── Badge/         # Badge component
 │   │   ├── Button/        # Button component
-│   │   ├── Checkbox/      # Checkbox component
-│   │   ├── Input/         # Input component
-│   │   ├── Loader/        # Loading spinner
-│   │   ├── LoadMore/      # Load more button
-│   │   ├── Rating/        # Star rating component
-│   │   ├── Select/        # Select dropdown
-│   │   └── Toast/         # Toast notifications
-│   ├── hooks/             # Custom hooks
-│   ├── lib/               # Utility functions
-│   ├── styles/            # Global styles and design tokens
-│   └── types/             # TypeScript type definitions
-├── features/              # Feature-based modules
-│   ├── campers/           # Camper listing functionality
-│   │   ├── components/    # CamperCard, CamperFilters, CamperGrid
-│   │   ├── selectors.ts   # Camper selectors
+│   │   ├── Input/          # Input component
+│   │   ├── Loader/         # Loading spinner
+│   │   ├── LoadMore/       # Load more button
+│   │   ├── Rating/         # Star rating component
+│   │   └── Toast/          # Toast notifications
+│   ├── hooks/              # Custom hooks (typed dispatch/selector)
+│   ├── lib/                # Utility functions
+│   ├── styles/             # Global styles and design tokens
+│   └── types/              # Domain types + zod API schemas
+├── features/               # Feature-based modules
+│   ├── campers/            # Camper listing functionality
+│   │   ├── components/     # CamperCard, CamperFilters, CamperGrid
+│   │   ├── selectors.ts     # Camper selectors
+│   │   ├── filtersUrl.ts    # Filters <-> URL search params helpers
 │   │   ├── campers.slice.ts
 │   │   └── campers.thunks.ts
-│   ├── camper/            # Individual camper details
-│   │   ├── components/    # BookingForm, CamperDetailsTable, etc.
+│   ├── camper/              # Individual camper details
+│   │   ├── components/      # BookingForm, CamperDetailsTable, etc.
 │   │   ├── camper.slice.ts
 │   │   └── camper.thunks.ts
-│   ├── favorites/         # Favorites functionality
+│   ├── favorites/           # Favorites functionality
 │   │   ├── favorites.slice.ts
-│   └── ui/                # Page-level UI components
-│       ├── Header/        # Site header
-│       └── Hero/          # Hero section
-└── pages/                 # Page components
-    ├── HomePage.tsx       # Landing page
-    ├── CatalogPage.tsx    # Camper catalog
-    └── CamperPage.tsx     # Individual camper details
+│   │   └── favorites.persistence.ts  # localStorage persistence + cross-tab sync
+│   └── ui/                  # Page-level UI components
+│       ├── Header/          # Site header
+│       └── Hero/            # Hero section
+└── pages/                   # Page components
+    ├── HomePage.tsx         # Landing page
+    ├── CatalogPage.tsx      # Camper catalog
+    └── CamperPage.tsx       # Individual camper details
 ```
 
 ## 🚀 Installation & Setup
@@ -66,90 +66,54 @@ src/
 ### Prerequisites
 
 - Node.js 18+
-- pnpm, yarn, or npm
+- npm (the project is locked with `package-lock.json`; yarn/pnpm should also work but aren't tested here)
 
 ### Installation
-
-1. **Clone the repository:**
 
 ```bash
 git clone <repository-url>
 cd neo-test-proj1
-```
-
-2. **Install dependencies:**
-
-```bash
-# Using pnpm (recommended)
-pnpm install
-
-# Or using yarn
-yarn install
-
-# Or using npm
 npm install
+npm run dev
 ```
 
-3. **Create environment file:**
+The application will be available at `http://localhost:5173`.
 
-```bash
-cp .env.example .env
-```
-
-4. **Configure environment variables:**
-
-Create a `.env` file in the root directory:
+By default the app talks to the public MockAPI instance baked into `src/shared/api/axios.ts`. To point it at a different backend, set `VITE_API_BASE_URL` in a local `.env` file (not committed) — no `.env.example` is provided since the default already works out of the box:
 
 ```env
 VITE_API_BASE_URL=https://66b1f8e71ca8ad33d4f5f63e.mockapi.io
 ```
 
-5. **Start development server:**
-
-```bash
-pnpm dev
-```
-
-The application will be available at `http://localhost:5173`
-
 ### Available Scripts
 
-- `pnpm dev` - Start development server
-- `pnpm build` - Build for production
-- `pnpm preview` - Preview production build
-- `pnpm lint` - Run ESLint
-- `pnpm lint:fix` - Fix ESLint errors
-- `pnpm format` - Format code with Prettier
-- `pnpm format:check` - Check code formatting
-- `pnpm test` - Run tests with Vitest
-- `pnpm test:ui` - Run tests with UI
+- `npm run dev` — Start development server
+- `npm run build` — Type-check (`tsc -b`) and build for production
+- `npm run preview` — Preview the production build
+- `npm run lint` — Run ESLint (also enforces Prettier formatting)
+- `npm run lint:fix` — Fix auto-fixable ESLint/Prettier issues
+- `npm run format` — Format code with Prettier
+- `npm run format:check` — Check code formatting without writing
+- `npm run test` — Run tests with Vitest
+- `npm run test:ui` — Run tests with the Vitest UI
 
 ## ✨ Features
 
 ### Core Functionality
 
-- **Home Page**: Hero section with compelling call-to-action and navigation to catalog
-- **Catalog Page**: Advanced filtering system with location, body type, and equipment filters
-- **Camper Detail Page**: Comprehensive camper information including:
-  - Image gallery with multiple photos
-  - Detailed feature list with icons
-  - Specifications table
-  - Customer reviews and ratings
-  - Interactive booking form with validation
-- **Responsive Design**: Desktop-first approach with mobile optimization
-- **Loading States**: Smooth loading indicators for all async operations
-- **URL-based Filters**: Clean, shareable URLs with query parameters
+- **Home Page**: Hero section with a call-to-action into the catalog
+- **Catalog Page**: Filtering by location, vehicle type, and equipment, with pagination ("Load more")
+- **Camper Detail Page**: Image gallery, feature list, specifications table, customer reviews, and a booking form with client-side validation
+- **URL-based Filters**: Filters are reflected in the URL query string (`location`, `type`, `features`), so results are shareable/bookmarkable
+- **Loading & Error States**: Loading indicators and error messages for catalog and camper-detail requests
 
 ### Favorites System
 
-The favorites feature provides a seamless way for users to save and manage their preferred campers:
-
-- **Toggle Button**: Heart icon button on camper cards and detail pages
-- **Persistent Storage**: Favorites are stored in localStorage with key `tt:favorites:v1`
-- **Cross-tab Sync**: Changes sync across browser tabs using `storage` events
-- **Hydration**: Favorites are loaded on app initialization
-- **Accessibility**: Proper ARIA attributes (`aria-pressed`) for screen readers
-- **Integration**: Available in both catalog cards and individual camper pages
+- **Toggle Button**: Heart icon button on camper cards
+- **Persistent Storage**: Favorites are stored in localStorage under the key `tt:favorites:v1`
+- **Cross-tab Sync**: Changes sync across browser tabs via the `storage` event
+- **Hydration**: Favorites are loaded from localStorage when the store is created
+- **Accessibility**: `aria-pressed` on the favorite toggle button
 
 #### Favorites Implementation Details
 
@@ -165,11 +129,11 @@ interface FavoritesState {
 const STORAGE_KEY = 'tt:favorites:v1';
 ```
 
+Persistence, hydration, and cross-tab sync are implemented with an RTK `createListenerMiddleware` in `src/features/favorites/favorites.persistence.ts` rather than inline in the store.
+
 ## 🎨 Design System
 
 ### Design Tokens
-
-The application uses a comprehensive design system with consistent tokens:
 
 ```css
 /* Colors */
@@ -200,13 +164,12 @@ The application uses a comprehensive design system with consistent tokens:
 
 ### Shared Components
 
-- **Button**: Primary, secondary, and ghost variants with loading states
-- **Badge**: Status indicators and category labels
-- **Input**: Form inputs with validation states
-- **Select**: Dropdown selections with search
-- **Rating**: Star rating display component
-- **Loader**: Spinning loading indicator
-- **Toast**: Success and error notifications
+- **Button**: Primary, secondary, ghost, and outline variants with a loading state
+- **Input**: Form input with label/error/helper text
+- **Rating**: Star rating display
+- **Loader**: Spinning/dots/pulse loading indicator
+- **LoadMore**: Pagination trigger button
+- **Toast**: Success/error/warning/info notification
 
 ## 🔄 State Management
 
@@ -216,37 +179,36 @@ The application uses a comprehensive design system with consistent tokens:
 {
   campers: {
     list: Camper[],
-    filters: {
-      location: string,
-      type: string[],
-      equipment: string[]
-    },
     pagination: {
       page: number,
-      hasMore: boolean
+      limit: number,
+      hasMore: boolean,
+      status: 'idle' | 'loading' | 'succeeded' | 'failed',
+      error?: string,
     },
-    status: 'idle' | 'loading' | 'succeeded' | 'failed'
   },
   camper: {
     current: Camper | null,
     reviews: Review[],
-    status: 'idle' | 'loading' | 'succeeded' | 'failed'
+    status: 'idle' | 'loading' | 'succeeded' | 'failed',
+    error?: string,
   },
   favorites: {
     ids: string[],
     hydrated: boolean,
-    version: 1
-  }
+    version: 1,
+  },
 }
 ```
 
-### Key Features
+Catalog filters (location, vehicle type, equipment) are **not** kept in Redux — they live in the URL query string and are read/written directly by `CatalogPage`/`CamperFilters` (see `features/campers/filtersUrl.ts`), then passed straight through to the `fetchCampers`/`fetchMoreCampers` thunks as request parameters. Filtering happens server-side via MockAPI query params, not client-side in a selector.
 
-- **Filtering**: Location, body type, and equipment filters with URL persistence
-- **Pagination**: Load more functionality with infinite scroll
-- **Favorites**: Persistent favorites using localStorage with cross-tab sync
-- **Error Handling**: Comprehensive error states and retry logic
-- **Loading States**: Granular loading indicators for better UX
+### Key Behaviors
+
+- **Filtering**: Location, vehicle type, and equipment filters are serialized to/from the URL and sent to the API as query params
+- **Pagination**: "Load more" fetches the next page and appends to the existing list
+- **Favorites**: Persisted to localStorage with cross-tab sync (see above)
+- **API validation**: `src/shared/api/parseCamper.ts` validates raw API responses against a zod schema (`CamperApiSchema`) and falls back to defensive manual parsing for the legacy stringified `gallery`/`reviews` entries this MockAPI dataset can return
 
 ## 🧪 Development Guidelines
 
@@ -254,15 +216,14 @@ The application uses a comprehensive design system with consistent tokens:
 
 - **Component-based Architecture**: Modular, reusable components
 - **TypeScript Strict Mode**: Full type safety with strict configuration
-- **DRY Principles**: Shared utilities and components
 - **CSS Modules**: Scoped styling with design tokens
-- **Redux Toolkit**: Modern Redux patterns with slices and thunks
+- **Redux Toolkit**: Slices, thunks, and listener middleware
 
 ### Development Workflow
 
 1. **Branch Naming**: Use `feature/*`, `fix/*`, `docs/*` prefixes
-2. **Code Quality**: Run `pnpm lint` and `pnpm format:check` before commits
-3. **Testing**: Write tests for new features and bug fixes
+2. **Code Quality**: Run `npm run lint` and `npm run format:check` before committing (commit messages are linted via commitlint/husky, following [Conventional Commits](https://www.conventionalcommits.org/))
+3. **Testing**: `npm run test` runs the Vitest suite; add tests for new features and bug fixes
 4. **Pull Requests**: Include screenshots for UI changes and ensure all checks pass
 
 ## 🚀 Deployment
@@ -307,11 +268,8 @@ The application uses a comprehensive design system with consistent tokens:
 ### Manual Deployment
 
 ```bash
-# Build the application
-pnpm build
-
-# The 'dist' folder contains the production build
-# Upload to your hosting provider
+npm run build
+# The 'dist' folder contains the production build — upload it to your host
 ```
 
 ## 📱 Browser Support
@@ -320,7 +278,3 @@ pnpm build
 - Firefox 88+
 - Safari 14+
 - Edge 90+
-
----
-
-**Live Demo**: [Deploy to Vercel](https://vercel.com/new) or [Deploy to Netlify](https://app.netlify.com/start)
