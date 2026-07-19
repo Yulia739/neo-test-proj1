@@ -3,7 +3,6 @@ import { fetchCamperById } from '@/features/camper/camper.thunks';
 import {
   BookingForm,
   CamperDetailsTable,
-  CamperFeatures,
   CamperGallery,
   Reviews,
 } from '@/features/camper/components';
@@ -11,7 +10,7 @@ import { Loader, Rating } from '@/shared/components';
 import { useAppDispatch, useAppSelector } from '@/shared/hooks/redux';
 import { calcAverageRating, formatPrice } from '@/shared/lib';
 import type { BookingPayload } from '@/shared/types';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import styles from './CamperPage.module.css';
 
@@ -25,9 +24,6 @@ export const CamperPage: React.FC = () => {
     status,
     error,
   } = useAppSelector((state) => state.camper);
-  const [activeTab, setActiveTab] = useState<'features' | 'reviews'>(
-    'features'
-  );
 
   useEffect(() => {
     if (id) {
@@ -80,77 +76,43 @@ export const CamperPage: React.FC = () => {
   return (
     <div className={styles.page}>
       <div className="container stack stack--24">
-        <div className={styles.content}>
-          <div className={styles.mainContent}>
-            {/* Header */}
-            <div className={styles.header}>
-              <div className={styles.titleSection}>
-                <h1 className={styles.title}>{camper.name}</h1>
-                <div className={styles.rating}>
-                  <Rating
-                    rating={averageRating}
-                    showNumber
-                    showCount
-                    reviewCount={camper.reviews.length}
-                    size="md"
-                  />
-                </div>
-                <div className={styles.location}>📍 {camper.location}</div>
-              </div>
-              <div className={styles.priceSection}>
-                <div className={styles.price}>{formatPrice(camper.price)}</div>
-              </div>
-            </div>
+        {/* Top section: gallery + info */}
+        <div className={styles.topGrid}>
+          <CamperGallery images={camper.gallery} name={camper.name} />
 
-            {/* Gallery */}
-            <div className={styles.gallery}>
-              <CamperGallery images={camper.gallery} name={camper.name} />
-            </div>
-
-            {/* Tabs */}
-            <div className={styles.tabs}>
-              <div className={styles.tabHeader}>
-                <button
-                  className={`${styles.tab} ${activeTab === 'features' ? styles.active : ''}`}
-                  onClick={() => setActiveTab('features')}
-                >
-                  Features
-                </button>
-                <button
-                  className={`${styles.tab} ${activeTab === 'reviews' ? styles.active : ''}`}
-                  onClick={() => setActiveTab('reviews')}
-                >
-                  Reviews
-                </button>
+          <div className={styles.infoColumn}>
+            <section className={styles.infoCard}>
+              <h1 className={styles.title}>{camper.name}</h1>
+              <div className={styles.metaRow}>
+                <Rating
+                  rating={averageRating}
+                  showNumber
+                  showCount
+                  reviewCount={camper.reviews.length}
+                  size="md"
+                />
+                <span className={styles.location}>📍 {camper.location}</span>
               </div>
+              <div className={styles.price}>{formatPrice(camper.price)}</div>
+              {camper.description && (
+                <p className={styles.description}>{camper.description}</p>
+              )}
+            </section>
 
-              <div className={styles.tabContent}>
-                {activeTab === 'features' && (
-                  <div className={styles.tabPanel}>
-                    <CamperFeatures camper={camper} />
-                    <CamperDetailsTable camper={camper} />
-                  </div>
-                )}
-
-                {activeTab === 'reviews' && (
-                  <div className={styles.tabPanel}>
-                    <Reviews
-                      reviews={camper.reviews}
-                      averageRating={averageRating}
-                    />
-                  </div>
-                )}
-              </div>
-            </div>
+            <CamperDetailsTable camper={camper} />
           </div>
+        </div>
 
-          {/* Sidebar */}
-          <div className={styles.sidebar}>
+        {/* Bottom section: reviews + booking form */}
+        <h2 className={styles.sectionTitle}>Reviews</h2>
+        <div className={styles.bottomGrid}>
+          <Reviews reviews={camper.reviews} />
+          <aside className={styles.sidebar}>
             <BookingForm
               camperName={camper.name}
               onSubmit={handleBookingSubmit}
             />
-          </div>
+          </aside>
         </div>
       </div>
     </div>

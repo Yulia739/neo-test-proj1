@@ -1,3 +1,8 @@
+import {
+  capitalize,
+  getAvailableFeatures,
+  getFormDisplayName,
+} from '@/shared/lib';
 import type { Camper } from '@/shared/types';
 import React from 'react';
 import styles from './CamperDetailsTable.module.css';
@@ -9,8 +14,15 @@ interface CamperDetailsTableProps {
 export const CamperDetailsTable: React.FC<CamperDetailsTableProps> = ({
   camper,
 }) => {
+  const chips = [
+    capitalize(camper.transmission),
+    capitalize(camper.engine),
+    ...getAvailableFeatures(camper),
+    getFormDisplayName(camper.details.form),
+  ];
+
   const details = [
-    { label: 'Form', value: camper.details.form },
+    { label: 'Form', value: getFormDisplayName(camper.details.form) },
     { label: 'Length', value: camper.details.length },
     { label: 'Width', value: camper.details.width },
     { label: 'Height', value: camper.details.height },
@@ -21,6 +33,13 @@ export const CamperDetailsTable: React.FC<CamperDetailsTableProps> = ({
   return (
     <div className={styles.container}>
       <h3 className={styles.title}>Vehicle details</h3>
+      <div className={styles.chips}>
+        {chips.map((chip) => (
+          <span key={chip} className={styles.chip}>
+            {chip}
+          </span>
+        ))}
+      </div>
       <div className={styles.table}>
         {details.map((detail) => (
           <div key={detail.label} className={styles.row}>

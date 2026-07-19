@@ -2,64 +2,37 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-}
-
-.content {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--tt-gap-500);
-}
-
-@media (min-width: 1024px) {
-  .content {
-    grid-template-columns: 1fr 400px;
-    gap: var(--tt-gap-500);
-  }
-}
-
-.mainContent {
-  display: flex;
-  flex-direction: column;
-  gap: var(--tt-gap-500);
-}
-
-.sidebar {
-  order: 2;
-}
-
-@media (min-width: 1024px) {
-  .sidebar {
-    order: 2;
-  }
+  padding-top: 64px;
+  padding-bottom: 64px;
 }
 
 .loading {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: var(--tt-gap-1600);
+  padding: 96px 0;
 }
 
 .error {
   text-align: center;
-  padding: var(--tt-gap-1600);
+  padding: 96px 0;
 }
 
 .error h2 {
-  color: #f04438;
+  color: var(--color-error);
   margin-bottom: var(--tt-gap-400);
 }
 
 .error p {
   color: var(--tt-muted);
-  margin-bottom: var(--tt-gap-600);
+  margin-bottom: var(--tt-gap-500);
 }
 
 .backButton {
   background-color: var(--tt-accent);
   color: white;
   border: none;
-  padding: var(--tt-gap-300) var(--tt-gap-600);
+  padding: var(--tt-gap-300) var(--tt-gap-500);
   border-radius: var(--tt-radius-lg);
   font-weight: var(--tt-w-med);
   cursor: pointer;
@@ -70,28 +43,33 @@
   background-color: var(--tt-accent-hover);
 }
 
-.header {
+.topGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--tt-gap-500);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .topGrid {
+    grid-template-columns: 1.1fr 1fr;
+  }
+}
+
+.infoColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tt-gap-400);
+}
+
+.infoCard {
   background: var(--tt-white);
   border: 1px solid var(--tt-line);
   border-radius: var(--tt-radius-lg);
   padding: var(--tt-gap-400);
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  gap: var(--tt-gap-400);
-  align-items: start;
-}
-
-@media (max-width: 768px) {
-  .header {
-    grid-template-columns: 1fr;
-    gap: var(--tt-gap-300);
-  }
-}
-
-.titleSection {
   display: flex;
   flex-direction: column;
-  gap: var(--tt-gap-200);
+  gap: var(--tt-gap-300);
 }
 
 .title {
@@ -102,82 +80,52 @@
   line-height: var(--tt-lh-h2);
 }
 
-.rating {
+.metaRow {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--tt-gap-300);
 }
 
 .location {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: var(--tt-gap-200);
   font-size: var(--tt-fs-body);
   color: var(--tt-muted);
 }
 
-.priceSection {
-  display: flex;
-  align-items: center;
-}
-
 .price {
-  font-size: 20px;
+  font-size: var(--tt-fs-h2);
   font-weight: var(--tt-w-bold);
-  color: var(--tt-accent);
-  line-height: 28px;
-}
-
-.gallery {
-  width: 100%;
-}
-
-.tabs {
-  display: flex;
-  flex-direction: column;
-  gap: var(--tt-gap-400);
-}
-
-.tabHeader {
-  display: flex;
-  border-bottom: 1px solid var(--tt-line);
-  position: relative;
-}
-
-.tab {
-  background: transparent;
-  border: none;
-  padding: var(--tt-gap-400) var(--tt-gap-500);
-  font-size: var(--tt-fs-body);
-  font-weight: var(--tt-w-med);
-  color: var(--tt-muted);
-  cursor: pointer;
-  border-bottom: 2px solid transparent;
-  transition: all var(--transition-fast);
-  position: relative;
-}
-
-.tab:focus-visible {
-  outline: 2px solid var(--tt-accent);
-  outline-offset: 2px;
-}
-
-.tab:hover {
   color: var(--tt-text);
+  line-height: var(--tt-lh-h2);
 }
 
-.tab.active {
-  color: var(--tt-accent);
-  border-bottom-color: var(--tt-accent);
+.description {
+  font-size: var(--tt-fs-body);
+  color: var(--tt-muted);
+  line-height: var(--tt-lh-body);
+  margin: 0;
 }
 
-.tabContent {
-  min-height: 200px;
+.sectionTitle {
+  font-size: var(--tt-fs-h2);
+  font-weight: var(--tt-w-bold);
+  color: var(--tt-text);
+  line-height: var(--tt-lh-h2);
+  margin: var(--tt-gap-400) 0 0;
 }
 
-.tabPanel {
-  display: flex;
-  flex-direction: column;
+.bottomGrid {
+  display: grid;
+  grid-template-columns: 1fr;
   gap: var(--tt-gap-500);
-  padding-top: var(--tt-gap-400);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .bottomGrid {
+    grid-template-columns: 1fr 400px;
+  }
 }

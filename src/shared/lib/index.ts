@@ -57,6 +57,28 @@ export const getAvailableFeatures = (camper: Camper): string[] => {
 };
 
 /**
+ * Capitalize the first letter of a string
+ */
+export const capitalize = (value: string): string => {
+  if (!value) return value;
+  return value.charAt(0).toUpperCase() + value.slice(1);
+};
+
+/**
+ * Get camper form display name from key
+ */
+export const getFormDisplayName = (form: string): string => {
+  const formMap: Record<string, string> = {
+    alcove: 'Alcove',
+    panelTruck: 'Panel truck',
+    fullyIntegrated: 'Fully integrated',
+    semiIntegrated: 'Semi integrated',
+  };
+
+  return formMap[form] || capitalize(form);
+};
+
+/**
  * Check if date is in the future
  */
 export const isFutureDate = (date: string | Date): boolean => {
