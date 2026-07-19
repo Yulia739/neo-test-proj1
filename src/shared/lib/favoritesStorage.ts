@@ -1,6 +1,6 @@
 import type { FavoritesState } from '@/features/favorites/favorites.slice';
 
-const STORAGE_KEY = 'tt:favorites:v1';
+export const STORAGE_KEY = 'tt:favorites:v1';
 
 /**
  * Safely parse JSON string, returning null if invalid
