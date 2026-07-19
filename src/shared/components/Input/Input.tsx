@@ -44,8 +44,28 @@ export const Input: React.FC<InputProps> = ({
         </label>
       )}
       <div className={styles.inputWrapper}>
+        {hasError && props.placeholder && (
+          <span className={styles.errorBadge}>{props.placeholder}</span>
+        )}
         {startIcon && <div className={styles.startIcon}>{startIcon}</div>}
         <input id={inputId} className={inputClasses} {...props} />
+        {hasError && (
+          <span className={styles.errorIcon} aria-hidden="true">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="7" x2="12" y2="13" />
+              <line x1="12" y1="16.5" x2="12" y2="16.51" />
+            </svg>
+          </span>
+        )}
         {endIcon && <div className={styles.endIcon}>{endIcon}</div>}
       </div>
       {error && <div className={styles.errorText}>{error}</div>}

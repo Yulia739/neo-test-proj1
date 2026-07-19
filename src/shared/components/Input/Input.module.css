@@ -49,12 +49,18 @@
   cursor: not-allowed;
 }
 
-.input.error {
-  border-color: #f04438;
+.inputWrapper .input.error {
+  border-color: var(--color-error);
+  background-color: color-mix(in srgb, var(--color-error) 8%, var(--tt-white));
+  padding-right: 48px;
 }
 
-.input.error:focus-visible {
-  outline: 2px solid #f04438;
+.inputWrapper .input.error::placeholder {
+  color: transparent;
+}
+
+.inputWrapper .input.error:focus-visible {
+  outline: 2px solid var(--color-error);
   outline-offset: 2px;
 }
 
@@ -84,9 +90,34 @@
   right: var(--tt-gap-300);
 }
 
+.errorBadge {
+  position: absolute;
+  top: 0;
+  left: 16px;
+  transform: translateY(-50%);
+  z-index: 1;
+  padding: 0 8px;
+  border-radius: var(--tt-radius-pill);
+  background-color: color-mix(in srgb, var(--color-error) 20%, var(--tt-white));
+  color: var(--color-error);
+  font-size: 12px;
+  line-height: 18px;
+  pointer-events: none;
+}
+
+.errorIcon {
+  position: absolute;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-error);
+  pointer-events: none;
+}
+
 .errorText {
   font-size: var(--tt-fs-sm);
-  color: #f04438;
+  color: var(--color-error);
   line-height: var(--tt-lh-h2);
 }
 

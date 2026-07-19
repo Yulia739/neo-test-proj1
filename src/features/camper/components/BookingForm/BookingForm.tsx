@@ -32,11 +32,11 @@ export const BookingForm: React.FC<BookingFormProps> = ({ onSubmit }) => {
     const newErrors: FormErrors = {};
 
     if (!formData.name.trim()) {
-      newErrors.name = 'Name is required';
+      newErrors.name = 'Please enter your name.';
     }
 
     if (!formData.email.trim()) {
-      newErrors.email = 'Email is required';
+      newErrors.email = 'Please enter your email.';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
       newErrors.email = 'Please enter a valid email address';
     }
@@ -96,7 +96,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({ onSubmit }) => {
         Stay connected! We are always ready to help you.
       </p>
 
-      <form onSubmit={handleSubmit} className={styles.form}>
+      <form onSubmit={handleSubmit} className={styles.form} noValidate>
         <Input
           placeholder="Name*"
           aria-label="Name"
