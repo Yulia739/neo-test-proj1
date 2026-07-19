@@ -53,8 +53,9 @@ export interface Review {
 
 export interface Filters {
   location?: string;
-  type?: 'fullyIntegrated' | 'panelTruck' | 'alcove';
-  features: string[];
+  form?: CamperForm;
+  engine?: CamperEngine;
+  transmission?: CamperTransmission;
 }
 
 export interface BookingPayload {
@@ -77,7 +78,15 @@ export interface ApiResponse<T> {
   message?: string;
 }
 
-export type CamperType = 'fullyIntegrated' | 'panelTruck' | 'alcove';
+export type CamperForm =
+  | 'alcove'
+  | 'panelTruck'
+  | 'fullyIntegrated'
+  | 'semiIntegrated';
+
+export type CamperEngine = 'diesel' | 'petrol' | 'hybrid' | 'electric';
+
+export type CamperTransmission = 'automatic' | 'manual';
 
 export type FeatureKey =
   | 'airConditioner'

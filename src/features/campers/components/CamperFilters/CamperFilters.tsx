@@ -5,24 +5,111 @@ import {
   parseFiltersFromSearch,
 } from '@/features/campers/filtersUrl';
 import { useAppDispatch } from '@/shared/hooks/redux';
-import type { Filters } from '@/shared/types';
+import type {
+  CamperEngine,
+  CamperForm,
+  CamperTransmission,
+  Filters,
+} from '@/shared/types';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import styles from './CamperFilters.module.css';
 
-const VEHICLE_EQUIPMENT = [
-  { key: 'airConditioner', label: 'AC', icon: '❄️' },
-  { key: 'automatic', label: 'Automatic', icon: '⚙️' },
-  { key: 'kitchen', label: 'Kitchen', icon: '🍳' },
-  { key: 'TV', label: 'TV', icon: '📺' },
-  { key: 'bathroom', label: 'Bathroom', icon: '🚿' },
+interface RadioOption<T extends string> {
+  value: T;
+  label: string;
+}
+
+const FORM_OPTIONS: RadioOption<CamperForm>[] = [
+  { value: 'alcove', label: 'Alcove' },
+  { value: 'panelTruck', label: 'Panel Van' },
+  { value: 'fullyIntegrated', label: 'Integrated' },
+  { value: 'semiIntegrated', label: 'Semi Integrated' },
 ];
 
-const VEHICLE_TYPES = [
-  { key: 'fullyIntegrated', label: 'Fully Integrated', icon: '🏠' },
-  { key: 'panelTruck', label: 'Panel Truck', icon: '🚐' },
-  { key: 'alcove', label: 'Alcove', icon: '🏕️' },
+const ENGINE_OPTIONS: RadioOption<CamperEngine>[] = [
+  { value: 'diesel', label: 'Diesel' },
+  { value: 'petrol', label: 'Petrol' },
+  { value: 'hybrid', label: 'Hybrid' },
+  { value: 'electric', label: 'Electric' },
 ];
+
+const TRANSMISSION_OPTIONS: RadioOption<CamperTransmission>[] = [
+  { value: 'automatic', label: 'Automatic' },
+  { value: 'manual', label: 'Manual' },
+];
+
+const MapIcon: React.FC = () => (
+  <svg
+    className={styles.locationIcon}
+    width="20"
+    height="20"
+    viewBox="0 0 20 20"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M7.5 3.75 2.5 5.417v10.833L7.5 14.583l5 1.667 5-1.667V3.75l-5 1.667-5-1.667Z"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M7.5 3.75v10.833M12.5 5.417V16.25"
+      stroke="currentColor"
+      strokeWidth="1.5"
+    />
+  </svg>
+);
+
+const ClearIcon: React.FC = () => (
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 16 16"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
+interface RadioGroupProps<T extends string> {
+  legend: string;
+  name: string;
+  options: RadioOption<T>[];
+  value: T | undefined;
+  onChange: (value: T) => void;
+}
+
+const RadioGroup = <T extends string>({
+  legend,
+  name,
+  options,
+  value,
+  onChange,
+}: RadioGroupProps<T>) => (
+  <fieldset className={styles.group}>
+    <legend className={styles.groupLabel}>{legend}</legend>
+    {options.map((option) => (
+      <label key={option.value} className={styles.radioRow}>
+        <input
+          type="radio"
+          name={name}
+          className={styles.radio}
+          checked={value === option.value}
+          onChange={() => onChange(option.value)}
+        />
+        <span>{option.label}</span>
+      </label>
+    ))}
+  </fieldset>
+);
 
 export const CamperFilters: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -42,28 +129,10 @@ export const CamperFilters: React.FC = () => {
     setUiFilters(urlFilters);
   }, [urlFilters]);
 
-  // Handle location input changes
   const handleLocationChange = (value: string) => {
     setUiFilters((prev) => ({ ...prev, location: value || undefined }));
   };
 
-  // Handle type selection changes
-  const handleTypeChange = (value: string) => {
-    const type = (value as Filters['type']) || undefined;
-    setUiFilters((prev) => ({ ...prev, type }));
-  };
-
-  // Handle feature toggle changes
-  const handleFeatureToggle = (feature: string) => {
-    setUiFilters((prev) => {
-      const newFeatures = prev.features.includes(feature)
-        ? prev.features.filter((f) => f !== feature)
-        : [...prev.features, feature];
-      return { ...prev, features: newFeatures };
-    });
-  };
-
-  // Handle search button click
   const handleSearch = () => {
     const newParams = buildSearchParamsFromFilters(uiFilters);
     setSearchParams(newParams, { replace: true });
@@ -71,78 +140,78 @@ export const CamperFilters: React.FC = () => {
     dispatch(fetchCampers({ page: 1, limit: 12, filters: uiFilters }));
   };
 
-  return (
-    <div className={styles.filters}>
-      <h2 className={styles.title}>Filters</h2>
+  const handleClear = () => {
+    const empty: Filters = {};
+    setUiFilters(empty);
+    setSearchParams(new URLSearchParams(), { replace: true });
+    dispatch(resetList());
+    dispatch(fetchCampers({ page: 1, limit: 12, filters: empty }));
+  };
 
-      <div className={styles.filterGroup}>
-        <label htmlFor="location" className={styles.inputLabel}>
+  return (
+    <div className={styles.card}>
+      <div className={styles.locationBlock}>
+        <label htmlFor="location" className={styles.groupLabel}>
           Location
         </label>
-        <input
-          id="location"
-          type="text"
-          placeholder="Enter location"
-          value={uiFilters.location ?? ''}
-          onChange={(e) => handleLocationChange(e.target.value)}
-          className={styles.locationInput}
+        <div className={styles.locationField}>
+          <MapIcon />
+          <input
+            id="location"
+            type="text"
+            placeholder="Kyiv"
+            value={uiFilters.location ?? ''}
+            onChange={(e) => handleLocationChange(e.target.value)}
+            className={styles.locationInput}
+          />
+        </div>
+      </div>
+
+      <h2 className={styles.title}>Filters</h2>
+
+      <div className={styles.groups}>
+        <RadioGroup
+          legend="Camper form"
+          name="form"
+          options={FORM_OPTIONS}
+          value={uiFilters.form}
+          onChange={(form) => setUiFilters((prev) => ({ ...prev, form }))}
+        />
+        <RadioGroup
+          legend="Engine"
+          name="engine"
+          options={ENGINE_OPTIONS}
+          value={uiFilters.engine}
+          onChange={(engine) => setUiFilters((prev) => ({ ...prev, engine }))}
+        />
+        <RadioGroup
+          legend="Transmission"
+          name="transmission"
+          options={TRANSMISSION_OPTIONS}
+          value={uiFilters.transmission}
+          onChange={(transmission) =>
+            setUiFilters((prev) => ({ ...prev, transmission }))
+          }
         />
       </div>
 
-      <div className={styles.groups}>
-        <div className={styles.group}>
-          <h3 className={styles.groupTitle}>Vehicle equipment</h3>
-          <div className={styles.badges}>
-            {VEHICLE_EQUIPMENT.map((feature) => (
-              <label key={feature.key} className={styles.badgeLabel}>
-                <input
-                  type="checkbox"
-                  className={styles.badgeInput}
-                  checked={uiFilters.features.includes(feature.key)}
-                  onChange={() => handleFeatureToggle(feature.key)}
-                />
-                <span
-                  className={`${styles.badge} ${uiFilters.features.includes(feature.key) ? styles.badgeActive : ''}`}
-                >
-                  <span className={styles.badgeIcon}>{feature.icon}</span>
-                  <span className={styles.badgeText}>{feature.label}</span>
-                </span>
-              </label>
-            ))}
-          </div>
-        </div>
-
-        <div className={styles.group}>
-          <h3 className={styles.groupTitle}>Vehicle type</h3>
-          <div className={styles.badges}>
-            {VEHICLE_TYPES.map((type) => (
-              <label key={type.key} className={styles.badgeLabel}>
-                <input
-                  type="radio"
-                  name="vehicleType"
-                  className={styles.badgeInput}
-                  checked={uiFilters.type === type.key}
-                  onChange={() => handleTypeChange(type.key)}
-                />
-                <span
-                  className={`${styles.badge} ${uiFilters.type === type.key ? styles.badgeActive : ''}`}
-                >
-                  <span className={styles.badgeIcon}>{type.icon}</span>
-                  <span className={styles.badgeText}>{type.label}</span>
-                </span>
-              </label>
-            ))}
-          </div>
-        </div>
+      <div className={styles.actions}>
+        <button
+          onClick={handleSearch}
+          type="button"
+          className={styles.searchButton}
+        >
+          Search
+        </button>
+        <button
+          onClick={handleClear}
+          type="button"
+          className={styles.clearButton}
+        >
+          <ClearIcon />
+          Clear filters
+        </button>
       </div>
-
-      <button
-        onClick={handleSearch}
-        type="button"
-        className={styles.searchButton}
-      >
-        Search
-      </button>
     </div>
   );
 };

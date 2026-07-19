@@ -33,20 +33,16 @@ export const fetchCampers = createAsyncThunk<
         params.append('location', filters.location);
       }
 
-      if (filters?.type) {
-        // Map domain type to API form field
-        params.append('form', filters.type);
+      if (filters?.form) {
+        params.append('form', filters.form);
       }
 
-      // Map feature filters to boolean parameters
-      if (filters?.features && filters.features.length > 0) {
-        filters.features.forEach((feature) => {
-          // Map domain feature names to API field names
-          const apiField = mapFeatureToApiField(feature);
-          if (apiField) {
-            params.append(apiField, 'true');
-          }
-        });
+      if (filters?.engine) {
+        params.append('engine', filters.engine);
+      }
+
+      if (filters?.transmission) {
+        params.append('transmission', filters.transmission);
       }
 
       const response = await apiClient.get<CampersListApi>(
@@ -97,17 +93,16 @@ export const fetchMoreCampers = createAsyncThunk<
         params.append('location', filters.location);
       }
 
-      if (filters.type) {
-        params.append('form', filters.type);
+      if (filters.form) {
+        params.append('form', filters.form);
       }
 
-      if (filters.features && filters.features.length > 0) {
-        filters.features.forEach((feature) => {
-          const apiField = mapFeatureToApiField(feature);
-          if (apiField) {
-            params.append(apiField, 'true');
-          }
-        });
+      if (filters.engine) {
+        params.append('engine', filters.engine);
+      }
+
+      if (filters.transmission) {
+        params.append('transmission', filters.transmission);
       }
 
       const response = await apiClient.get<CampersListApi>(
@@ -134,26 +129,3 @@ export const fetchMoreCampers = createAsyncThunk<
     }
   }
 );
-
-/**
- * Map domain feature names to API field names
- */
-const mapFeatureToApiField = (feature: string): string | null => {
-  const mapping: Record<string, string> = {
-    airConditioner: 'AC',
-    bathroom: 'bathroom',
-    kitchen: 'kitchen',
-    TV: 'TV',
-    radio: 'radio',
-    microwave: 'microwave',
-    gas: 'gas',
-    water: 'water',
-    // Map other features to available API fields
-    freezer: 'refrigerator', // Map to refrigerator field
-    shower: 'bathroom', // Assume shower if bathroom
-    toilet: 'bathroom', // Assume toilet if bathroom
-    hob: 'kitchen', // Assume hob if kitchen
-  };
-
-  return mapping[feature] || null;
-};

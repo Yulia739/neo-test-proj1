@@ -1,9 +1,14 @@
-.filters {
+.card {
   position: sticky;
   top: 100px;
-  display: grid;
-  gap: 24px;
+  max-height: calc(100vh - 116px);
+  overflow-y: auto;
   width: 320px;
+  display: grid;
+  gap: var(--tt-gap-400);
+  padding: var(--tt-gap-500) var(--tt-gap-400);
+  background: var(--tt-bg);
+  border-radius: var(--tt-radius-lg);
 }
 
 .title {
@@ -11,101 +16,41 @@
     700 24px/32px Inter,
     sans-serif;
   color: var(--tt-text);
-  margin: 0 0 16px 0;
+  margin: 0;
 }
 
-.groups {
-  display: grid;
-  gap: var(--tt-gap-400);
-}
-
-.group {
-  display: grid;
-  gap: var(--tt-gap-200);
-}
-
-.groupTitle {
-  font:
-    500 16px/24px Inter,
-    sans-serif;
-  color: var(--tt-muted);
-  margin: 0 0 12px 0;
-}
-
-.badges {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.badgeLabel {
-  cursor: pointer;
-}
-
-.badgeInput {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.badge {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  padding: 12px 16px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--tt-bg);
-  border: 1px solid transparent;
-  color: var(--tt-text);
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.badge:focus-visible {
-  outline: 2px solid var(--tt-accent);
-  outline-offset: 2px;
-}
-
-.badge:hover {
-  background: var(--tt-gray-300);
-}
-
-.badgeActive {
-  border-color: var(--tt-accent);
-  background: rgba(228, 72, 72, 0.06);
-  box-shadow: 0 0 0 4px rgba(228, 72, 72, 0.06) inset;
-}
-
-.badgeIcon {
-  font-size: 20px;
-  line-height: 1;
-}
-
-.badgeText {
-  font:
-    500 16px/24px Inter,
-    sans-serif;
-}
-
-.filterGroup {
+.locationBlock {
   display: grid;
   gap: 8px;
 }
 
-.inputLabel {
+.groupLabel {
   font:
     500 16px/24px Inter,
     sans-serif;
   color: var(--tt-muted);
+  padding: 0;
+  margin: 0 0 4px 0;
+}
+
+.locationField {
+  position: relative;
+}
+
+.locationIcon {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+  color: var(--tt-text);
+  pointer-events: none;
 }
 
 .locationInput {
   width: 100%;
-  padding: 12px 16px;
-  border: 1px solid var(--tt-line);
-  border-radius: 12px;
+  padding: 12px 16px 12px 44px;
+  border: 1px solid transparent;
+  border-radius: var(--tt-radius-md);
   font:
     500 16px/24px Inter,
     sans-serif;
@@ -122,6 +67,64 @@
 
 .locationInput::placeholder {
   color: var(--tt-muted);
+}
+
+.groups {
+  display: grid;
+  gap: var(--tt-gap-400);
+}
+
+.group {
+  display: grid;
+  gap: var(--tt-gap-200);
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.radioRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font:
+    400 16px/24px Inter,
+    sans-serif;
+  color: var(--tt-text);
+}
+
+.radio {
+  appearance: none;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1.5px solid var(--tt-gray-300);
+  border-radius: 50%;
+  background: var(--tt-white);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.radio:hover {
+  border-color: var(--tt-muted);
+}
+
+.radio:checked {
+  border-color: var(--tt-text);
+  background: var(--tt-text);
+  box-shadow: inset 0 0 0 3px var(--tt-white);
+}
+
+.radio:focus-visible {
+  outline: 2px solid var(--tt-accent);
+  outline-offset: 2px;
+}
+
+.actions {
+  display: grid;
+  gap: var(--tt-gap-200);
 }
 
 .searchButton {
@@ -143,6 +146,33 @@
 }
 
 .searchButton:focus-visible {
+  outline: 2px solid var(--tt-accent);
+  outline-offset: 2px;
+}
+
+.clearButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 32px;
+  border-radius: var(--tt-radius-pill);
+  background: var(--tt-white);
+  color: var(--tt-text);
+  border: 1px solid var(--tt-line);
+  cursor: pointer;
+  font:
+    500 16px/24px Inter,
+    sans-serif;
+  transition: all 0.2s ease;
+}
+
+.clearButton:hover {
+  border-color: var(--tt-muted);
+}
+
+.clearButton:focus-visible {
   outline: 2px solid var(--tt-accent);
   outline-offset: 2px;
 }
