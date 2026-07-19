@@ -1,5 +1,9 @@
 import { resetList } from '@/features/campers/campers.slice';
 import { fetchCampers } from '@/features/campers/campers.thunks';
+import {
+  buildSearchParamsFromFilters,
+  parseFiltersFromSearch,
+} from '@/features/campers/filtersUrl';
 import { useAppDispatch } from '@/shared/hooks/redux';
 import type { Filters } from '@/shared/types';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -19,39 +23,6 @@ const VEHICLE_TYPES = [
   { key: 'panelTruck', label: 'Panel Truck', icon: '🚐' },
   { key: 'alcove', label: 'Alcove', icon: '🏕️' },
 ];
-
-// Parse filters from URL search params
-const parseFiltersFromSearch = (searchParams: URLSearchParams): Filters => {
-  const location = searchParams.get('location') || undefined;
-  const type = (searchParams.get('type') as Filters['type']) || undefined;
-  const features =
-    searchParams.get('features')?.split(',').filter(Boolean) || [];
-
-  return {
-    location,
-    type,
-    features,
-  };
-};
-
-// Build search params from filters
-const buildSearchParamsFromFilters = (filters: Filters): URLSearchParams => {
-  const params = new URLSearchParams();
-
-  if (filters.location) {
-    params.set('location', filters.location);
-  }
-
-  if (filters.type) {
-    params.set('type', filters.type);
-  }
-
-  if (filters.features.length > 0) {
-    params.set('features', filters.features.sort().join(','));
-  }
-
-  return params;
-};
 
 export const CamperFilters: React.FC = () => {
   const dispatch = useAppDispatch();
